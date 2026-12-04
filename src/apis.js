@@ -31,12 +31,15 @@ function dateToPassedTime(date) {
 
 export const getList = ({
     page,
-    datacenter = '陆行鸟',
+    datacenter = '',
     category = 'HighEndDuty',
     pageSize = 10,
     search,
 }) => {
-    let url = `${API_URL}listings?page=${page}&per_page=${pageSize}&datacenter=${datacenter}&category=${encodeURIComponent(category)}`;
+    let url = `${API_URL}listings?page=${page}&per_page=${pageSize}&category=${encodeURIComponent(category)}`;
+    if (datacenter && datacenter !== '国服') {
+        if(datacenter === '台服') url += `&datacenter=陸行鳥`;
+    }
     if (search) {
         url += `&search=${encodeURIComponent(search)}`;
     }

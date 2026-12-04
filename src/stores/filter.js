@@ -41,7 +41,7 @@ function syncKeywordUrl(k) {
 
 export const useFilterStore = defineStore('filter', () => {
     const lsData = ls.split(',') || [];
-    const datacenter = ref(lsData[0] || '陆行鸟');
+    const datacenter = ref(lsData[0] || '');
     function setDatacenter(dc) {
         datacenter.value = dc;
         lsData[0] = dc;

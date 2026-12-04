@@ -1,21 +1,5 @@
 <script setup>
 import { computed } from 'vue';
-const images = import.meta.glob('@areas/*.png', {
-    import: 'default',
-    eager: true,
-});
-const imageKeys = Object.keys(images);
-const imageNames = imageKeys.map((key) => key.split('/').pop().split('.')[0]);
-
-const areaList = ['陆行鸟', '莫古力', '猫小胖', '豆豆柴', '陸行鳥'];
-const obj = areaList.map((item) => ({
-    title: item,
-    image:
-        images[imageKeys[imageNames.indexOf(item)]] ||
-        (item === '陸行鳥'
-            ? images[imageKeys[imageNames.indexOf('陆行鸟')]]
-            : ''),
-}));
 
 const { data } = defineProps({
     data: {
@@ -24,26 +8,26 @@ const { data } = defineProps({
     },
 });
 defineEmits(['setData']);
-const selected = computed(() => {
-    return obj.find((item) => item.title === data) || obj[0];
-});
+
+const areaList = ['国服', '台服'];
+const selected = computed(() =>
+    areaList.includes(data) ? data : areaList[0]
+);
 </script>
 
 <template>
     <div class="selector-ct">
         <div class="selector-value">
-            <img :src="selected.image" :alt="selected.title" />
-            {{ selected.title }}
+            {{ selected }}
         </div>
         <div class="selector-list">
             <div
-                v-for="item in obj"
-                :key="item.title"
+                v-for="item in areaList"
+                :key="item"
                 class="item"
-                :class="{ selected: selected.title === item.title }"
-                @click="$emit('setData', item.title)">
-                <img :src="item.image" :alt="item.title" />
-                {{ item.title }}
+                :class="{ selected: selected === item }"
+                @click="$emit('setData', item)">
+                {{ item }}
             </div>
         </div>
     </div>
@@ -51,7 +35,6 @@ const selected = computed(() => {
 <style scoped>
 .selector-ct {
     position: relative;
-    width: 120px;
     padding-right: 16px;
 
     .selector-value {
