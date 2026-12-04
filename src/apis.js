@@ -37,11 +37,13 @@ export const getList = ({
     search,
 }) => {
     let url = `${API_URL}listings?page=${page}&per_page=${pageSize}&category=${encodeURIComponent(category)}`;
+
+    let dc = '陆行鸟,莫古力,猫小胖,豆豆柴'
     if (datacenter && datacenter !== '国服') {
-        if(datacenter === '台服') url += `&datacenter=陸行鳥`;
-    }else{
-        url += `&datacenter=${encodeURIComponent('陆行鸟,莫古力,猫小胖,豆豆柴')}`;
+        if(datacenter === '台服') dc='陸行鳥' ;
     }
+    url += `&datacenter=${encodeURIComponent(dc)}`;
+    
     if (search) {
         url += `&search=${encodeURIComponent(search)}`;
     }
