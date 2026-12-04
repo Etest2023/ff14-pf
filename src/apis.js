@@ -39,6 +39,8 @@ export const getList = ({
     let url = `${API_URL}listings?page=${page}&per_page=${pageSize}&category=${encodeURIComponent(category)}`;
     if (datacenter && datacenter !== '国服') {
         if(datacenter === '台服') url += `&datacenter=陸行鳥`;
+    }else{
+        url += `&datacenter=${encodeURIComponent('陆行鸟,莫古力,猫小胖,豆豆柴')}`;
     }
     if (search) {
         url += `&search=${encodeURIComponent(search)}`;
